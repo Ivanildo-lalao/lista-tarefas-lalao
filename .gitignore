@@ -1,0 +1,75 @@
+# ==============================
+# TaskFlow - .gitignore
+# Stack: React + Vite + TypeScript + TailwindCSS
+# ==============================
+
+# ─── Dependências ─────────────────────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+
+# ─── Build / Produção ─────────────────────────────────────────────────────────
+dist/
+dist-ssr/
+build/
+out/
+
+# ─── Variáveis de Ambiente (NUNCA commitar!) ──────────────────────────────────
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ─── Cache e temporários ──────────────────────────────────────────────────────
+.cache/
+.parcel-cache/
+.vite/
+.eslintcache
+*.tsbuildinfo
+
+# ─── Cobertura de Testes ──────────────────────────────────────────────────────
+coverage/
+.nyc_output/
+
+# ─── IDEs e Editores ──────────────────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ─── Sistema Operacional ──────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ─── Arquivos de Backup Temporários ──────────────────────────────────────────
+*.bak
+*.tmp
+*.orig
+
+# ─── Storybook (se aplicável no futuro) ──────────────────────────────────────
+storybook-static/
+
+# ─── Agentes e Configurações Locais de IA ────────────────────────────────────
+.agents/
