@@ -2,12 +2,13 @@
 
 # ✅ TaskFlow
 
-**Gerenciador Moderno de Tarefas** — Organize, priorize e acompanhe sua produtividade com estilo.
+**Gerenciador Moderno de Tarefas & Produtividade com Autenticação e Nuvem**
 
 ![React](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-6.2-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-4.0-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Database%20%26%20Auth-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
 
 </div>
 
@@ -15,9 +16,9 @@
 
 ## 📋 Sobre o Projeto
 
-O **TaskFlow** é uma aplicação web de gerenciamento de tarefas moderna, desenvolvida com foco em produtividade, performance e experiência do usuário. Os dados são persistidos localmente via **LocalStorage**, sem necessidade de backend ou cadastro — o que garante privacidade total e funcionamento 100% offline.
+O **TaskFlow** é uma aplicação web completa e moderna para gerenciamento de tarefas, controle de prazos e acompanhamento de produtividade pessoal e profissional.
 
-A arquitetura foi planejada para futura migração transparente para **Supabase** (banco de dados em nuvem), com a camada de serviço (`taskService`) já abstraída como um Data Repository.
+O projeto conta com autenticação robusta (Email e Senha) e sincronização em nuvem em tempo real através do **Supabase**, utilizando políticas de segurança de linha (**Row Level Security - RLS**) no PostgreSQL para garantir que cada usuário tenha acesso estritamente aos seus próprios dados.
 
 ---
 
@@ -25,82 +26,119 @@ A arquitetura foi planejada para futura migração transparente para **Supabase*
 
 | Recurso | Descrição |
 |---|---|
-| ➕ **CRUD Completo** | Criar, editar, visualizar e excluir tarefas |
-| 🏷️ **Categorias** | Trabalho, Estudos, Saúde, Pessoal, Finanças |
-| 🚦 **Prioridades** | Alta, Média e Baixa — com indicadores visuais |
-| 📅 **Datas de Vencimento** | Alertas de tarefas em atraso |
-| 🔍 **Busca e Filtros** | Filtrar por status, categoria, prioridade e texto |
-| 📊 **Analytics** | Métricas de produtividade com gráficos e taxas de conclusão |
-| 🗓️ **Calendário** | Visualização mensal de tarefas com navegação |
-| 🎉 **Celebração** | Animação de confetti ao concluir todas as tarefas |
-| 💾 **Exportar JSON** | Backup local de todas as tarefas |
-| ↩️ **Desfazer Exclusão** | Toast com ação de restaurar tarefa excluída |
-| 📱 **Responsivo** | Layout adaptado para mobile, tablet e desktop |
+| 🔐 **Autenticação Segura** | Cadastro, login e persistência de sessão com Supabase Auth |
+| 🛡️ **Isolamento de Dados (RLS)** | Políticas no banco PostgreSQL que isolam as tarefas por `user_id` |
+| ➕ **CRUD Completo** | Criar, editar, marcar como concluída e excluir tarefas |
+| 🏷️ **Categorias Personalizadas** | Trabalho, Estudos, Saúde, Pessoal, Finanças e Geral |
+| 🚦 **Prioridades com Badges** | Alta, Média e Baixa — com diferenciação visual e ordenação |
+| 📅 **Controle de Vencimentos** | Alertas visuais para tarefas vencidas ou para hoje |
+| 🔍 **Filtros e Busca em Tempo Real** | Filtragem combinada por status, categoria, prioridade e texto |
+| 📊 **Dashboard de Analytics** | Gráficos interativos, taxa de conclusão e progresso |
+| 🗓️ **Visualização em Calendário** | Calendário mensal com distribuição de tarefas por data |
+| 🎉 **Feedback & Celebração** | Efeito com confetti ao concluir todas as tarefas e notificações Toast |
+| 💾 **Backup JSON** | Exportação dos dados para arquivo local a qualquer momento |
+| 📱 **Design Responsivo & Fluido** | Interface otimizada para dispositivos móveis, tablets e desktops |
 
 ---
 
 ## 🛠️ Stack Tecnológica
 
-- **[React 18](https://react.dev/)** — UI reativa com Hooks
-- **[TypeScript 5](https://www.typescriptlang.org/)** — Tipagem estática e segurança de código
-- **[Vite 6](https://vitejs.dev/)** — Build ultrarrápido e dev server com HMR
-- **[Tailwind CSS v4](https://tailwindcss.com/)** — Estilização utilitária moderna
-- **[Lucide React](https://lucide.dev/)** — Biblioteca de ícones SVG
-- **[Canvas Confetti](https://www.npmjs.com/package/canvas-confetti)** — Animação de celebração
-- **[Vitest](https://vitest.dev/)** + **[Testing Library](https://testing-library.com/)** — Testes unitários
+- **Frontend Core:** [React 18](https://react.dev/) + [TypeScript 5](https://www.typescriptlang.org/)
+- **Build Tool:** [Vite 6](https://vitejs.dev/)
+- **Estilização:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Backend & Auth:** [Supabase](https://supabase.com/) (`@supabase/supabase-js`)
+- **Ícones:** [Lucide React](https://lucide.dev/)
+- **Micro-interações:** [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti)
+- **Testes:** [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/)
 
 ---
 
 ## 🚀 Como Executar Localmente
 
-### Pré-requisitos
+### 1. Pré-requisitos
+- [Node.js](https://nodejs.org/) (versão 18 ou superior)
+- [npm](https://www.npmjs.com/) ou [pnpm](https://pnpm.io/)
+- Uma conta no [Supabase](https://supabase.com/) com um projeto configurado
 
-- [Node.js](https://nodejs.org/) v18 ou superior
-- [npm](https://www.npmjs.com/) v9 ou superior
+### 2. Clonar o Repositório
+```bash
+git clone https://github.com/Ivanildo-lalao/lista-tarefas-lalao.git
+cd lista-tarefas-lalao
+```
 
-### Instalação
+### 3. Instalar Dependências
+```bash
+npm install
+```
+
+### 4. Configurar Variáveis de Ambiente
+Crie um arquivo `.env` na raiz do projeto baseado no `.env.example`:
 
 ```bash
-# 1. Clone o repositório
-git clone https://github.com/Ivanildo-lalao/lista-tarefas-lalao.git
+cp .env.example .env
+```
 
-# 2. Acesse a pasta do projeto
-cd lista-tarefas-lalao
+Preencha as variáveis com as credenciais do seu projeto Supabase:
+```env
+VITE_APP_NAME=TaskFlow
+VITE_APP_VERSION=1.0.0
+VITE_SUPABASE_URL=https://seu-projeto.supabase.co
+VITE_SUPABASE_ANON_KEY=sua-chave-anon-publica
+```
 
-# 3. Instale as dependências
-npm install
-
-# 4. Inicie o servidor de desenvolvimento
+### 5. Executar em Modo de Desenvolvimento
+```bash
 npm run dev
 ```
-
-Abra [http://localhost:5173](http://localhost:5173) no seu navegador.
+Acesse a aplicação em `http://localhost:5173`.
 
 ---
 
-## 🧪 Testes
+## 🗄️ Estrutura do Banco de Dados (Supabase)
 
-```bash
-# Executar todos os testes
-npm test
+Caso deseje replicar a tabela e as regras de segurança no seu banco de dados:
 
-# Executar testes em modo watch
-npm run test -- --watch
+```sql
+-- Criação da tabela de tarefas
+CREATE TABLE IF NOT EXISTS tasks (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  description TEXT,
+  category TEXT NOT NULL DEFAULT 'Geral',
+  priority TEXT NOT NULL CHECK (priority IN ('ALTA', 'MEDIA', 'BAIXA')) DEFAULT 'MEDIA',
+  due_date TEXT,
+  completed BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ,
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL
+);
 
-# Cobertura de código
-npm run test -- --coverage
+-- Habilitação do Row Level Security
+ALTER TABLE tasks ENABLE ROW LEVEL SECURITY;
+
+-- Políticas de RLS por usuário autenticado
+CREATE POLICY "users_select_own" ON tasks FOR SELECT USING (auth.uid() = user_id);
+CREATE POLICY "users_insert_own" ON tasks FOR INSERT WITH CHECK (auth.uid() = user_id);
+CREATE POLICY "users_update_own" ON tasks FOR UPDATE USING (auth.uid() = user_id);
+CREATE POLICY "users_delete_own" ON tasks FOR DELETE USING (auth.uid() = user_id);
 ```
 
 ---
 
-## 📦 Build de Produção
+## 🧪 Scripts Disponíveis
 
 ```bash
-# Gerar bundle otimizado na pasta /dist
+# Servidor de desenvolvimento
+npm run dev
+
+# Verificação de tipos e build de produção
 npm run build
 
-# Pré-visualizar o build localmente
+# Pré-visualizar build localmente
 npm run preview
+
+# Executar testes unitários
+npm test
 ```
 
 ---
@@ -109,71 +147,43 @@ npm run preview
 
 ```
 lista-tarefas-lalao/
-├── public/                    # Arquivos estáticos públicos
 ├── src/
-│   ├── components/            # Componentes React reutilizáveis
-│   │   ├── analytics/         # Gráficos e métricas
-│   │   ├── auth/              # Modal de logout/sessão
-│   │   ├── calendar/          # Visualização de calendário
-│   │   ├── layout/            # Navbar, Header de Stats
-│   │   ├── tasks/             # CRUD de tarefas
-│   │   └── ui/                # Toast, botões, inputs
+│   ├── components/
+│   │   ├── analytics/         # Visualizações de dados e gráficos
+│   │   ├── auth/              # Tela de Login/Cadastro e Modal de Logout
+│   │   ├── calendar/          # Visão mensal de calendário
+│   │   ├── layout/            # Navbar, Header e rodapé
+│   │   ├── tasks/             # Lista, Cards, Modais e Filtros de Tarefas
+│   │   └── ui/                # Componentes base (Botões, Toasts, Badges)
+│   ├── contexts/
+│   │   └── AuthContext.tsx    # Provedor global de autenticação e sessão
+│   ├── lib/
+│   │   └── supabase.ts        # Cliente singleton do Supabase
 │   ├── services/
-│   │   ├── taskService.ts     # Data Repository (LocalStorage → Supabase-ready)
-│   │   └── mockData.ts        # Dados de exemplo iniciais
+│   │   ├── taskService.ts     # Data Repository desacoplado
+│   │   └── mockData.ts        # Conjunto inicial de dados
 │   ├── types/
-│   │   └── task.ts            # Tipos e interfaces TypeScript
-│   ├── utils/
-│   │   ├── constants.ts       # Constantes globais
-│   │   └── dateUtils.ts       # Helpers de data
-│   ├── App.tsx                # Componente raiz + estado global
-│   ├── main.tsx               # Ponto de entrada da aplicação
-│   └── index.css              # Estilos globais
-├── .env.example               # Template de variáveis de ambiente
-├── .gitignore                 # Arquivos ignorados pelo Git
-├── index.html                 # HTML raiz do Vite
+│   │   └── task.ts            # Definições de tipos TypeScript
+│   ├── utils/                 # Formatadores e helpers de data
+│   ├── App.tsx                # Gerenciamento de rotas autenticadas e estado
+│   ├── main.tsx               # Bootstrap com AuthProvider
+│   └── index.css              # Design System Tailwind CSS
+├── .env.example               # Template limpo de variáveis de ambiente
+├── .gitignore                 # Regras de exclusão de arquivos sensíveis/build
 ├── package.json               # Dependências e scripts
-├── tsconfig.json              # Configuração TypeScript
-├── vite.config.ts             # Configuração do Vite
-└── vitest.config.ts           # Configuração de testes
+└── tsconfig.json              # Configurações do compilador TypeScript
 ```
-
----
-
-## 🔮 Roadmap (Próximas Funcionalidades)
-
-- [ ] 🔐 Autenticação com Supabase Auth
-- [ ] ☁️ Sincronização em nuvem via Supabase Database
-- [ ] 🔔 Notificações push para tarefas com prazo
-- [ ] 🌙 Modo escuro (Dark Mode)
-- [ ] 🔁 Tarefas recorrentes
-- [ ] 👥 Compartilhamento de listas com equipes
-- [ ] 📤 Importar tarefas via arquivo JSON
-
----
-
-## 🤝 Contribuindo
-
-Contribuições são bem-vindas! Siga os passos:
-
-1. Faça um **fork** do projeto
-2. Crie uma branch: `git checkout -b feature/minha-feature`
-3. Faça seus commits: `git commit -m 'feat: adiciona minha feature'`
-4. Envie para o GitHub: `git push origin feature/minha-feature`
-5. Abra um **Pull Request**
 
 ---
 
 ## 📄 Licença
 
-Este projeto está sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+Este projeto é distribuído sob a licença **MIT**.
 
 ---
 
 <div align="center">
 
-Desenvolvido por **[Ivanildo Lalão](https://github.com/Ivanildo-lalao)** • 2026
-
-⭐ Se este projeto te ajudou, deixe uma estrela!
+Desenvolvido com 💜 por **[Ivanildo Lalão](https://github.com/Ivanildo-lalao)**
 
 </div>
