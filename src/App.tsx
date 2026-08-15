@@ -9,6 +9,8 @@ import {
   Priority,
 } from './types/task';
 import { taskService } from './services/taskService';
+import { useAuth } from './contexts/AuthContext';
+import { LoginPage } from './components/auth/LoginPage';
 import { Navbar } from './components/layout/Navbar';
 import { HeaderStats } from './components/layout/HeaderStats';
 import { TaskFilters } from './components/tasks/TaskFilters';
@@ -22,6 +24,7 @@ import { getTodayDateString } from './utils/dateUtils';
 import { Download, RefreshCw } from 'lucide-react';
 
 export function App() {
+  const { user, isLoading: isAuthLoading, signOut } = useAuth();
   const [tasks, setTasks] = useState<Task[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -43,8 +46,9 @@ export function App() {
   // Toasts
   const [toasts, setToasts] = useState<ToastNotification[]>([]);
 
-  // Carregar tarefas iniciais
+  // Carregar tarefas quando o usuário estiver autenticado
   useEffect(() => {
+    if (!user) return;
     async function loadTasks() {
       try {
         setIsLoading(true);
@@ -62,7 +66,7 @@ export function App() {
       }
     }
     loadTasks();
-  }, []);
+  }, [user]);
 
   // Adicionar Toast
   const showToast = (toastData: Omit<ToastNotification, 'id'>) => {
@@ -221,13 +225,9 @@ export function App() {
     }
   };
 
-  const handleConfirmLogout = () => {
+  const handleConfirmLogout = async () => {
     setIsLogoutModalOpen(false);
-    showToast({
-      type: 'info',
-      title: 'Sessão finalizada',
-      message: 'Seus dados permanecem salvos com segurança neste navegador.',
-    });
+    await signOut();
   };
 
   const handleClearFilters = () => {
@@ -307,6 +307,23 @@ export function App() {
     selectedCategory !== '' ||
     selectedPriority !== '';
 
+  // Exibe tela de loading enquanto verifica a sessão
+  if (isAuthLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+          <p className="text-sm font-medium text-slate-500">Verificando sessão...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Redireciona para login se não autenticado
+  if (!user) {
+    return <LoginPage />;
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
       {/* Header e Barra de Navegação */}
@@ -316,6 +333,7 @@ export function App() {
         onOpenNewTaskModal={handleOpenNewTask}
         onOpenLogoutModal={() => setIsLogoutModalOpen(true)}
         pendingCount={stats.pending}
+        userEmail={user.email}
       />
 
       {/* Conteúdo Principal */}
@@ -389,10 +407,10 @@ export function App() {
           <div className="flex items-center gap-2">
             <span className="font-bold text-slate-700">TaskFlow</span>
             <span>•</span>
-            <span>Persistência Local (LocalStorage)</span>
+            <span>Persistência na Nuvem</span>
             <span className="hidden sm:inline">•</span>
-            <span className="hidden sm:inline bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-md font-semibold">
-              Pronto para Supabase
+            <span className="hidden sm:inline bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-md font-semibold">
+              ☁️ Supabase Conectado
             </span>
           </div>
 

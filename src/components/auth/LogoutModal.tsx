@@ -25,11 +25,11 @@ export const LogoutModal: React.FC<LogoutModalProps> = ({
       maxWidth="sm"
     >
       <div className="space-y-4">
-        <div className="flex items-start gap-3 p-3.5 bg-amber-50 border border-amber-100 rounded-xl text-amber-800 text-xs">
-          <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-3 p-3.5 bg-emerald-50 border border-emerald-100 rounded-xl text-emerald-800 text-xs">
+          <AlertTriangle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
           <p>
-            Suas tarefas estão armazenadas com segurança no navegador (LocalStorage) e serão mantidas
-            para seu próximo acesso.
+            Suas tarefas estão armazenadas com segurança na nuvem (Supabase) e estarão disponíveis
+            no seu próximo acesso.
           </p>
         </div>
 

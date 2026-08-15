@@ -16,6 +16,7 @@ interface NavbarProps {
   onOpenNewTaskModal: () => void;
   onOpenLogoutModal: () => void;
   pendingCount: number;
+  userEmail?: string;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -24,7 +25,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenNewTaskModal,
   onOpenLogoutModal,
   pendingCount,
+  userEmail,
 }) => {
+  const userInitial = userEmail ? userEmail[0].toUpperCase() : '?';
   const navItems: { id: NavigationTab; label: string; icon: React.ReactNode; badge?: number }[] = [
     {
       id: 'TAREFAS',
@@ -113,13 +116,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="sm:hidden">Nova</span>
             </Button>
 
+            {/* Avatar do usuário + botão sair */}
             <button
               onClick={onOpenLogoutModal}
-              title="Sair do aplicativo"
-              className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-slate-600 hover:text-rose-600 hover:bg-rose-50 rounded-xl border border-transparent hover:border-rose-100 transition-all cursor-pointer"
+              title={userEmail ?? 'Sair do aplicativo'}
+              className="flex items-center gap-2 px-3 py-2 text-sm font-semibold text-slate-600 hover:text-rose-600 hover:bg-rose-50 rounded-xl border border-transparent hover:border-rose-100 transition-all cursor-pointer"
             >
+              <div className="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold">
+                {userInitial}
+              </div>
+              <span className="hidden sm:inline max-w-[120px] truncate text-xs">{userEmail}</span>
               <LogOut className="w-4 h-4" />
-              <span className="hidden sm:inline">Sair</span>
             </button>
           </div>
         </div>
